@@ -1,0 +1,34 @@
+name: orvyn-foundation
+
+services:
+  foundation:
+    image: orvyn-foundation-dev:0.1.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+    user: "10001:10001"
+
+    network_mode: "none"
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      ORVYN_ENV: test
+      ORVYN_LOG_LEVEL: INFO
+      RUFF_CACHE_DIR: /tmp/ruff-cache
+      MYPY_CACHE_DIR: /tmp/mypy-cache
+
+    command:
+      - python
+      - -m
+      - pytest
