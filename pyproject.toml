@@ -39,4 +39,4 @@ strict = true
 warn_unused_configs = true
 
 [tool.setuptools]
-packages = ["core", "config"]
+packages = ["core", "config", "interfaces", "providers", "providers.deepseek"]

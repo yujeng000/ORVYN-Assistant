@@ -10,6 +10,8 @@ WORKDIR /workspace
 COPY pyproject.toml README.md VERSION ./
 COPY core ./core
 COPY config ./config
+COPY interfaces ./interfaces
+COPY providers ./providers
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"
