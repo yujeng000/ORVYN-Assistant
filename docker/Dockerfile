@@ -14,6 +14,9 @@ COPY interfaces ./interfaces
 COPY providers ./providers
 COPY security ./security
 COPY policy ./policy
+COPY agents ./agents
+COPY tools ./tools
+COPY sandbox ./sandbox
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"
