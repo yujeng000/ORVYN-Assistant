@@ -12,6 +12,8 @@ COPY core ./core
 COPY config ./config
 COPY interfaces ./interfaces
 COPY providers ./providers
+COPY security ./security
+COPY policy ./policy
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"
