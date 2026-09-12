@@ -17,6 +17,7 @@ COPY policy ./policy
 COPY agents ./agents
 COPY tools ./tools
 COPY sandbox ./sandbox
+COPY memory ./memory
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"
