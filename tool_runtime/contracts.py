@@ -19,6 +19,7 @@ class ToolFieldKind(StrEnum):
 
 class ToolExecutionMode(StrEnum):
     IN_PROCESS_TEST = "in_process_test"
+    SAFE_IN_PROCESS = "safe_in_process"
     ISOLATED_PROCESS = "isolated_process"
     CONTAINER = "container"
     REMOTE_AGENT = "remote_agent"

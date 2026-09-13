@@ -20,6 +20,7 @@ COPY sandbox ./sandbox
 COPY memory ./memory
 COPY controller_api ./controller_api
 COPY tool_runtime ./tool_runtime
+COPY safe_tools ./safe_tools
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"

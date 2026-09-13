@@ -17,6 +17,10 @@ class ExecutionBoundaryError(ToolExecutionError):
     """Execution boundary rejected or failed execution."""
 
 
+class ToolInputValidationError(ToolExecutionError):
+    """A registered tool rejected semantically invalid input."""
+
+
 class ToolHandler(Protocol):
     def execute(
         self,

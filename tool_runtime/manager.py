@@ -24,6 +24,7 @@ from tool_runtime.contracts import (
 from tool_runtime.execution import (
     ExecutionBoundaryError,
     ToolExecutionBoundary,
+    ToolInputValidationError,
 )
 from tool_runtime.registry import ToolRegistry
 from tool_runtime.validation import (
@@ -212,6 +213,14 @@ class ToolManager:
             output = self._execution_boundary.execute(
                 tool,
                 request.inputs,
+            )
+        except ToolInputValidationError:
+            return self._request_failure(
+                request,
+                ToolResultStatus.INVALID_REQUEST,
+                ToolErrorCode.INVALID_REQUEST,
+                ToolAuditEventType.TOOL_VALIDATION_FAILED,
+                "Tool input validation failed.",
             )
         except ExecutionBoundaryError:
             return self._request_failure(
