@@ -6,6 +6,7 @@ from enum import StrEnum
 
 class AgentStatus(StrEnum):
     REGISTERED = "registered"
+    PENDING = "pending"
     AUTHORIZED = "authorized"
     REVOKED = "revoked"
     OFFLINE = "offline"
@@ -67,6 +68,25 @@ class AgentRegistry:
         self._records[agent_id] = replace(
             record,
             status=AgentStatus.OFFLINE,
+        )
+
+    def grant_capability(self, agent_id: str, capability: str) -> None:
+        record = self._require(agent_id)
+
+        if record.status is AgentStatus.REVOKED:
+            raise ValueError(
+                "cannot grant capability to revoked agent."
+            )
+
+        if not capability.strip():
+            raise ValueError("capability must not be empty.")
+
+        capabilities = set(record.granted_capabilities)
+        capabilities.add(capability)
+
+        self._records[agent_id] = replace(
+            record,
+            granted_capabilities=frozenset(capabilities),
         )
 
     def revoke_capability(self, agent_id: str, capability: str) -> None:
