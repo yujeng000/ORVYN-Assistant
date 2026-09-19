@@ -41,6 +41,7 @@ class RemoteToolRequest:
     controller_authentication: ControllerAuthenticationMetadata
     agent_authentication: AgentAuthenticationMetadata
     payload: tuple[ToolValue, ...] = ()
+    target: str | None = None
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -76,6 +77,17 @@ class RemoteToolRequest:
         if len(names) != len(set(names)):
             raise ValueError(
                 "duplicate remote payload fields."
+            )
+
+        if (
+            self.target is not None
+            and (
+                not self.target
+                or self.target != self.target.strip()
+            )
+        ):
+            raise ValueError(
+                "target must be a non-empty normalized string."
             )
 
 

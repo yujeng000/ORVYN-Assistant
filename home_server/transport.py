@@ -104,6 +104,27 @@ class SecureRemoteAgentTransport(AgentTransport):
                 "transport clock must be timezone-aware."
             )
 
+        transport_expires_at = (
+            dispatch_at
+            + timedelta(seconds=timeout_seconds)
+        )
+
+        if request.expires_at is not None:
+            if request.expires_at <= dispatch_at:
+                raise AgentTransportError(
+                    "Agent request has expired."
+                )
+
+            remote_expires_at = min(
+                request.expires_at,
+                transport_expires_at,
+            )
+            remote_timestamp = request.timestamp
+        else:
+            # Preserve PHASE 9 behavior for legacy callers.
+            remote_expires_at = transport_expires_at
+            remote_timestamp = dispatch_at
+
         remote_request = RemoteToolRequest(
             protocol_version=request.protocol_version,
             request_id=request.request_id,
@@ -111,11 +132,8 @@ class SecureRemoteAgentTransport(AgentTransport):
             agent_id=request.agent_id,
             tool_id=request.action,
             capability=request.requested_capability,
-            timestamp=dispatch_at,
-            expires_at=(
-                dispatch_at
-                + timedelta(seconds=timeout_seconds)
-            ),
+            timestamp=remote_timestamp,
+            expires_at=remote_expires_at,
             controller_authentication=(
                 self._authentication_factory(
                     request.request_id
@@ -127,6 +145,7 @@ class SecureRemoteAgentTransport(AgentTransport):
                 for name, value
                 in request.parameters.items()
             ),
+            target=request.target,
         )
 
         result = self._endpoint.handle(remote_request)

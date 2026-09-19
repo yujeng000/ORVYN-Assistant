@@ -30,11 +30,19 @@ class AgentAuthenticationMetadata:
 
     def __post_init__(self) -> None:
         if not self.scheme.strip():
-            raise ValueError("authentication scheme must not be empty.")
+            raise ValueError(
+                "authentication scheme must not be empty."
+            )
+
         if not self.credential_id.strip():
-            raise ValueError("credential_id must not be empty.")
+            raise ValueError(
+                "credential_id must not be empty."
+            )
+
         if not self.assertion_id.strip():
-            raise ValueError("assertion_id must not be empty.")
+            raise ValueError(
+                "assertion_id must not be empty."
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,8 +56,14 @@ class AgentRequest:
     action: str
     requested_capability: str
     authentication: AgentAuthenticationMetadata
-    parameters: dict[str, ParameterValue] = field(default_factory=dict)
+    parameters: dict[str, ParameterValue] = field(
+        default_factory=dict
+    )
     approval_id: str | None = None
+
+    # PHASE 12 additions. Optional for Phase 1-11 compatibility.
+    expires_at: datetime | None = None
+    target: str | None = None
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -57,10 +71,42 @@ class AgentRequest:
             ("request_id", self.request_id),
             ("agent_id", self.agent_id),
             ("action", self.action),
-            ("requested_capability", self.requested_capability),
+            (
+                "requested_capability",
+                self.requested_capability,
+            ),
         ):
             if not value.strip():
-                raise ValueError(f"{name} must not be empty.")
+                raise ValueError(
+                    f"{name} must not be empty."
+                )
+
+        if self.timestamp.tzinfo is None:
+            raise ValueError(
+                "timestamp must be timezone-aware."
+            )
+
+        if self.expires_at is not None:
+            if self.expires_at.tzinfo is None:
+                raise ValueError(
+                    "expires_at must be timezone-aware."
+                )
+
+            if self.expires_at <= self.timestamp:
+                raise ValueError(
+                    "expires_at must be after timestamp."
+                )
+
+        if (
+            self.target is not None
+            and (
+                not self.target
+                or self.target != self.target.strip()
+            )
+        ):
+            raise ValueError(
+                "target must be a non-empty normalized string."
+            )
 
 
 @dataclass(frozen=True, slots=True)

@@ -5,6 +5,10 @@ from contextlib import suppress
 from datetime import UTC, datetime
 
 from agents.identity import AgentRegistry, AgentStatus
+from home_server.action_binding import (
+    is_controlled_pc_action,
+    validate_controlled_target,
+)
 from home_server.audit import (
     HomeServerAuditEvent,
     HomeServerAuditEventType,
@@ -222,6 +226,28 @@ class RemoteAgentEndpoint:
             return self._deny(
                 request,
                 "Agent capability is not granted.",
+            )
+
+        if is_controlled_pc_action(request.tool_id):
+            if request.target is None:
+                return self._deny(
+                    request,
+                    "Controlled action target is required.",
+                )
+
+            if not validate_controlled_target(
+                tool_id=request.tool_id,
+                target=request.target,
+                payload=request.payload,
+            ):
+                return self._deny(
+                    request,
+                    "Controlled action target binding mismatch.",
+                )
+        elif request.target is not None:
+            return self._deny(
+                request,
+                "Target is not valid for this tool.",
             )
 
         validation_error = validate_input(
