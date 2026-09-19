@@ -17,7 +17,10 @@ from controller_api.contracts import (
 )
 from controller_api.rate_limit import FixedWindowRateLimiter
 from controller_api.sessions import SessionManager
-from controller_api.tools import ApiToolRegistry
+from controller_api.tools import (
+    ApiToolContext,
+    ApiToolRegistry,
+)
 from interfaces.security import (
     IdentityType,
     RequestIdentity,
@@ -145,7 +148,15 @@ class ControllerApiGateway:
             )
 
         try:
-            result = tool.handler.execute(request.payload)
+            result = tool.execute(
+                request.payload,
+                context=ApiToolContext(
+                    request_id=request.request_id,
+                    client_id=client.client_id,
+                    session_id=request.session_id,
+                    identity=identity,
+                ),
+            )
         except Exception:
             return self._safe_error(
                 request_id=request.request_id,
