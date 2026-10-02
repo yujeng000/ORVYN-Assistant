@@ -18,7 +18,6 @@ from interfaces.orchestration import (
 from interfaces.provider import AIMessage
 from interfaces.security import PermissionLevel
 
-
 NOW = datetime(2026, 9, 26, 12, 0, tzinfo=UTC)
 
 

@@ -13,17 +13,16 @@ from interfaces.orchestration import (
 from interfaces.provider import AIRequest
 from interfaces.registry import ProviderRegistry
 from interfaces.security import (
-    AuthorizationDecision,
     AuthorizationResult,
     RequestIdentity,
     SecurityRequest,
 )
+from memory.safety import BasicMemorySecretDetector
 from orchestration.audit import (
     OrchestrationAuditEvent,
     OrchestrationAuditSink,
     OrchestrationFailureCode,
 )
-from memory.safety import BasicMemorySecretDetector
 from orchestration.router import TaskRouter, TaskRoutingError
 from orchestration.safety import (
     OrchestrationSecretError,

@@ -151,12 +151,17 @@ class StrictResultValidator:
                     "Completed result must not carry an error.",
                 )
 
-        if result.status in self._ERROR_STATUSES:
-            if result.error is None or not result.error.strip():
-                raise ResultValidationError(
-                    ResultValidationCode.INVALID_SCHEMA,
-                    "Failed result requires a structured error.",
-                )
+        if (
+            result.status in self._ERROR_STATUSES
+            and (
+                result.error is None
+                or not result.error.strip()
+            )
+        ):
+            raise ResultValidationError(
+                ResultValidationCode.INVALID_SCHEMA,
+                "Failed result requires a structured error.",
+            )
 
     def output_is_authority(
         self,

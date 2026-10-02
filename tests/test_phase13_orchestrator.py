@@ -33,7 +33,6 @@ from orchestration.orchestrator import (
 from orchestration.router import TaskRouter
 from orchestration.validation import StrictResultValidator
 
-
 NOW = datetime(2026, 9, 26, 15, 0, tzinfo=UTC)
 
 

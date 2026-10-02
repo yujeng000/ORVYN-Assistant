@@ -4,7 +4,6 @@ from dataclasses import dataclass
 
 from interfaces.security import ActionCategory, PermissionLevel
 
-
 AI_ORCHESTRATE = "ai.orchestrate"
 
 

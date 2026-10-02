@@ -10,7 +10,6 @@ from interfaces.orchestration import (
 )
 from interfaces.provider import AIProvider
 
-
 ProviderFactory = Callable[[], AIProvider]
 
 

@@ -23,7 +23,6 @@ from orchestration.router import (
     TaskRoutingError,
 )
 
-
 NOW = datetime(2026, 9, 26, 13, 0, tzinfo=UTC)
 
 

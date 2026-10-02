@@ -23,6 +23,8 @@ COPY tool_runtime ./tool_runtime
 COPY safe_tools ./safe_tools
 COPY home_server ./home_server
 COPY orchestration ./orchestration
+COPY master_ai ./master_ai
+COPY channels ./channels
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"

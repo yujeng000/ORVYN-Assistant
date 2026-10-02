@@ -19,7 +19,6 @@ from orchestration.validation import (
     StrictResultValidator,
 )
 
-
 NOW = datetime(2026, 9, 26, 14, 0, tzinfo=UTC)
 
 

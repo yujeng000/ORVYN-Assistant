@@ -24,6 +24,7 @@ from interfaces.security import (
     RequestIdentity,
     SecurityRequest,
 )
+from orchestration import orchestrator as orchestrator_module
 from orchestration.audit import (
     InMemoryOrchestrationAuditSink,
     OrchestrationFailureCode,
@@ -32,8 +33,6 @@ from orchestration.orchestrator import AIOrchestrator
 from orchestration.router import TaskRouter
 from orchestration.validation import StrictResultValidator
 from providers.deepseek import provider as deepseek_provider_module
-from orchestration import orchestrator as orchestrator_module
-
 
 NOW = datetime(2026, 9, 26, 17, 0, tzinfo=UTC)
 
