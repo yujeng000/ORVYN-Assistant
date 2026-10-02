@@ -22,6 +22,7 @@ COPY controller_api ./controller_api
 COPY tool_runtime ./tool_runtime
 COPY safe_tools ./safe_tools
 COPY home_server ./home_server
+COPY orchestration ./orchestration
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"

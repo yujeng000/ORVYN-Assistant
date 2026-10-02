@@ -5,6 +5,9 @@ from dataclasses import dataclass
 from interfaces.security import ActionCategory, PermissionLevel
 
 
+AI_ORCHESTRATE = "ai.orchestrate"
+
+
 @dataclass(frozen=True, slots=True)
 class PolicyRule:
     """Trusted metadata for one recognized action."""
@@ -26,6 +29,11 @@ def default_policy_rules() -> dict[str, PolicyRule]:
     rules = (
         PolicyRule(
             action_name="foundation.status.read",
+            category=ActionCategory.READ_ONLY,
+            required_permission=PermissionLevel.BASIC,
+        ),
+        PolicyRule(
+            action_name=AI_ORCHESTRATE,
             category=ActionCategory.READ_ONLY,
             required_permission=PermissionLevel.BASIC,
         ),

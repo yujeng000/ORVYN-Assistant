@@ -39,4 +39,4 @@ strict = true
 warn_unused_configs = true
 
 [tool.setuptools]
-packages = ["core", "config", "interfaces", "providers", "providers.deepseek", "security", "policy", "agents", "agents.platform", "tools", "sandbox", "memory", "controller_api", "tool_runtime", "safe_tools", "home_server", "security.privilege"]
+packages = ["core", "config", "interfaces", "providers", "providers.deepseek", "security", "policy", "agents", "agents.platform", "tools", "sandbox", "memory", "controller_api", "tool_runtime", "safe_tools", "home_server", "orchestration", "security.privilege"]
