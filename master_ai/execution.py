@@ -73,6 +73,18 @@ class AIExecutionBoundary(Protocol):
         ...
 
 
+class KnowledgeExecutionBoundary(Protocol):
+    """Restricted knowledge execution boundary."""
+
+    def execute(
+        self,
+        *,
+        request: MasterAIRequest,
+        planned: PlannedTask,
+    ) -> StepExecutionResult:
+        ...
+
+
 class AgentAuthenticationResolver(Protocol):
     def resolve(
         self,
@@ -134,6 +146,7 @@ class MasterAIStepExecutor:
         self,
         *,
         orchestrator: AIExecutionBoundary,
+        knowledge_gateway: KnowledgeExecutionBoundary | None = None,
         tool_gateway: ToolGateway | None = None,
         pc_router: ControlledPcActionRouter | None = None,
         privilege_broker: PrivilegeBroker | None = None,
@@ -142,6 +155,7 @@ class MasterAIStepExecutor:
         clock: Callable[[], datetime] = _utc_now,
     ) -> None:
         self._orchestrator = orchestrator
+        self._knowledge_gateway = knowledge_gateway
         self._tool_gateway = tool_gateway
         self._pc_router = pc_router
         self._privilege_broker = privilege_broker
@@ -161,6 +175,18 @@ class MasterAIStepExecutor:
             return self._execute_ai(
                 request=request,
                 task=task,
+            )
+
+        if planned.kind is PlanStepKind.KNOWLEDGE:
+            if self._knowledge_gateway is None:
+                return self._unavailable(
+                    planned,
+                    "Knowledge integration is not configured.",
+                )
+
+            return self._knowledge_gateway.execute(
+                request=request,
+                planned=planned,
             )
 
         if planned.kind is PlanStepKind.TOOL:

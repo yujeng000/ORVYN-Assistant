@@ -76,6 +76,29 @@ class MasterAIContextBoundary(Protocol):
         ...
 
 
+class MasterAIKnowledgeContext(Protocol):
+    @property
+    def temporary_context(
+        self,
+    ) -> tuple[TemporaryContext, ...]:
+        ...
+
+    @property
+    def truncated(self) -> bool:
+        ...
+
+
+class MasterAIKnowledgeContextBoundary(Protocol):
+    def build(
+        self,
+        *,
+        request_id: str,
+        identity: object,
+        query: str,
+    ) -> MasterAIKnowledgeContext:
+        ...
+
+
 class MasterAIAuditError(RuntimeError):
     pass
 
@@ -91,6 +114,7 @@ class MasterAIService:
         task_tree: TaskTreeController,
         audit: MasterAIAuditSink,
         context_builder: MasterAIContextBoundary | None = None,
+        knowledge_context_builder: MasterAIKnowledgeContextBoundary | None = None,
         conversation_context: ConversationContextStore | None = None,
         step_executor: MasterAIStepExecutor | None = None,
         request_guard: MasterAIRequestGuard | None = None,
@@ -102,6 +126,7 @@ class MasterAIService:
         self._task_tree = task_tree
         self._audit = audit
         self._context_builder = context_builder
+        self._knowledge_context_builder = knowledge_context_builder
         self._conversation_context = conversation_context
         self._step_executor = step_executor
         self._request_guard = (
@@ -516,20 +541,55 @@ class MasterAIService:
                 conversation.truncated
             )
 
+        knowledge_context: tuple[TemporaryContext, ...] = ()
+        knowledge_truncated = False
+
+        if self._knowledge_context_builder is not None:
+            knowledge = self._knowledge_context_builder.build(
+                request_id=request.request_id,
+                identity=request.identity,
+                query=request.text,
+            )
+            knowledge_context = knowledge.temporary_context
+            knowledge_truncated = knowledge.truncated
+
         if self._context_builder is None:
+            local_parts = [
+                conversation_text,
+                *(
+                    item.content
+                    for item in knowledge_context
+                ),
+            ]
+
             return BuiltContext(
-                text=conversation_text,
+                text="\n".join(
+                    part
+                    for part in local_parts
+                    if part
+                ),
                 memory_ids=(),
-                truncated=conversation_truncated,
+                truncated=(
+                    conversation_truncated
+                    or knowledge_truncated
+                ),
             )
 
-        persistent = self._context_builder.build(
-            request_id=request.request_id,
-            identity=request.identity,
-            query=request.text,
-        )
+        if knowledge_context:
+            persistent = self._context_builder.build(
+                request_id=request.request_id,
+                identity=request.identity,
+                query=request.text,
+                temporary_context=knowledge_context,
+            )
+        else:
+            persistent = self._context_builder.build(
+                request_id=request.request_id,
+                identity=request.identity,
+                query=request.text,
+            )
 
-        parts = tuple(
+        merged_parts = tuple(
             part
             for part in (
                 conversation_text,
@@ -539,10 +599,11 @@ class MasterAIService:
         )
 
         return BuiltContext(
-            text="\n".join(parts),
+            text="\n".join(merged_parts),
             memory_ids=persistent.memory_ids,
             truncated=(
                 conversation_truncated
+                or knowledge_truncated
                 or persistent.truncated
             ),
         )

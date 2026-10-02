@@ -27,6 +27,7 @@ class MasterAIStatus(StrEnum):
 
 class PlanStepKind(StrEnum):
     AI_TASK = "ai_task"
+    KNOWLEDGE = "knowledge"
     TOOL = "tool"
     PC_AGENT = "pc_agent"
     PRIVILEGE = "privilege"
@@ -176,6 +177,14 @@ class PlannedTask:
                 raise ValueError(
                     "planned capability must be normalized."
                 )
+
+        if (
+            self.kind is PlanStepKind.KNOWLEDGE
+            and self.tool_id is None
+        ):
+            raise ValueError(
+                "knowledge plan step requires an action identifier."
+            )
 
         if self.kind is PlanStepKind.TOOL and self.tool_id is None:
             raise ValueError(

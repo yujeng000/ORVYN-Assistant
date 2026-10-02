@@ -25,6 +25,7 @@ COPY home_server ./home_server
 COPY orchestration ./orchestration
 COPY master_ai ./master_ai
 COPY channels ./channels
+COPY knowledge ./knowledge
 COPY tests ./tests
 
 RUN python -m pip install --no-cache-dir ".[dev]"
