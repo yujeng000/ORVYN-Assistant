@@ -76,8 +76,12 @@ class TaskRouter:
                 "Task expired before provider routing.",
             )
 
-        required_provider, excluded_providers = (
-            self._parse_constraints(task.constraints)
+        (
+            required_provider,
+            preferred_provider,
+            excluded_providers,
+        ) = self._parse_constraints(
+            task.constraints
         )
 
         candidates = tuple(
@@ -92,7 +96,9 @@ class TaskRouter:
         )
 
         if required_provider is not None:
-            registered = self._registry.get(required_provider)
+            registered = self._registry.get(
+                required_provider
+            )
 
             if registered is None:
                 raise TaskRoutingError(
@@ -106,12 +112,43 @@ class TaskRouter:
                 "No active provider satisfies task routing requirements.",
             )
 
-        selected = candidates[0]
+        if required_provider is not None:
+            selected = candidates[0]
+            reason = "Selected explicitly required provider."
+
+        elif preferred_provider is not None:
+            preferred = next(
+                (
+                    provider
+                    for provider in candidates
+                    if provider.provider_id
+                    == preferred_provider
+                ),
+                None,
+            )
+
+            if preferred is not None:
+                selected = preferred
+                reason = (
+                    "Selected explicitly preferred eligible provider."
+                )
+            else:
+                selected = candidates[0]
+                reason = (
+                    "Preferred provider was unavailable or ineligible; "
+                    "selected first deterministic eligible provider."
+                )
+
+        else:
+            selected = candidates[0]
+            reason = (
+                "Selected first deterministic eligible provider."
+            )
 
         return RoutingDecision(
             task_id=task.task_id,
             provider=selected,
-            reason="Selected first deterministic eligible provider.",
+            reason=reason,
         )
 
     @staticmethod
@@ -139,17 +176,27 @@ class TaskRouter:
         ):
             return False
 
-        return provider.provider_id not in excluded_providers
+        return (
+            provider.provider_id
+            not in excluded_providers
+        )
 
     @staticmethod
     def _parse_constraints(
         constraints: tuple[str, ...],
-    ) -> tuple[str | None, frozenset[str]]:
+    ) -> tuple[
+        str | None,
+        str | None,
+        frozenset[str],
+    ]:
         required_provider: str | None = None
+        preferred_provider: str | None = None
         excluded: set[str] = set()
 
         for constraint in constraints:
-            if constraint.startswith("provider:"):
+            if constraint.startswith(
+                "provider:"
+            ):
                 provider_id = constraint.removeprefix(
                     "provider:"
                 ).strip()
@@ -169,7 +216,31 @@ class TaskRouter:
                 required_provider = provider_id
                 continue
 
-            if constraint.startswith("exclude_provider:"):
+            if constraint.startswith(
+                "prefer_provider:"
+            ):
+                provider_id = constraint.removeprefix(
+                    "prefer_provider:"
+                ).strip()
+
+                if not provider_id:
+                    raise TaskRoutingError(
+                        RoutingFailureCode.INVALID_CONSTRAINT,
+                        "Preferred provider constraint is empty.",
+                    )
+
+                if preferred_provider is not None:
+                    raise TaskRoutingError(
+                        RoutingFailureCode.INVALID_CONSTRAINT,
+                        "Multiple provider preferences are forbidden.",
+                    )
+
+                preferred_provider = provider_id
+                continue
+
+            if constraint.startswith(
+                "exclude_provider:"
+            ):
                 provider_id = constraint.removeprefix(
                     "exclude_provider:"
                 ).strip()
@@ -190,6 +261,15 @@ class TaskRouter:
 
         if (
             required_provider is not None
+            and preferred_provider is not None
+        ):
+            raise TaskRoutingError(
+                RoutingFailureCode.INVALID_CONSTRAINT,
+                "Provider pin and provider preference cannot be combined.",
+            )
+
+        if (
+            required_provider is not None
             and required_provider in excluded
         ):
             raise TaskRoutingError(
@@ -197,4 +277,17 @@ class TaskRouter:
                 "Provider cannot be both required and excluded.",
             )
 
-        return required_provider, frozenset(excluded)
+        if (
+            preferred_provider is not None
+            and preferred_provider in excluded
+        ):
+            raise TaskRoutingError(
+                RoutingFailureCode.INVALID_CONSTRAINT,
+                "Provider cannot be both preferred and excluded.",
+            )
+
+        return (
+            required_provider,
+            preferred_provider,
+            frozenset(excluded),
+        )

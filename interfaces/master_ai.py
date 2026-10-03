@@ -129,6 +129,7 @@ class PlannedTask:
     target_agent_id: str | None = None
     target: str | None = None
     parameters: tuple[MasterAIParameter, ...] = ()
+    routing_constraints: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         for name, value in (
@@ -177,6 +178,23 @@ class PlannedTask:
                 raise ValueError(
                     "planned capability must be normalized."
                 )
+
+        for constraint in self.routing_constraints:
+            if (
+                not constraint
+                or constraint != constraint.strip()
+            ):
+                raise ValueError(
+                    "planned routing constraint must be normalized."
+                )
+
+        if (
+            self.kind is not PlanStepKind.AI_TASK
+            and self.routing_constraints
+        ):
+            raise ValueError(
+                "routing constraints are valid only for AI_TASK steps."
+            )
 
         if (
             self.kind is PlanStepKind.KNOWLEDGE

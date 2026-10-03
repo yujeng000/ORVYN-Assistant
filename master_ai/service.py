@@ -482,7 +482,7 @@ class MasterAIService:
                 role=planned.role,
                 objective=planned.objective,
                 input=tuple(messages),
-                constraints=(),
+                constraints=planned.routing_constraints,
                 priority=TaskPriority.NORMAL,
                 created_at=request.created_at,
                 expires_at=request.expires_at,
