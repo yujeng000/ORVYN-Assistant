@@ -11,6 +11,9 @@ env/*
 !env/providers/
 env/providers/*
 !env/providers/*.env.example
+!env/channels/
+env/channels/*
+!env/channels/*.env.example
 
 # Test / coverage
 .pytest_cache/

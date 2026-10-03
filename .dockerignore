@@ -40,3 +40,4 @@ env/providers/*.env
 build/
 dist/
 *.egg-info/
+env/channels/*.env

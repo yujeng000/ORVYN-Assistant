@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -u
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT" || exit 1
+
+exec env PYTHONPATH="$ROOT" \
+  python3 "$ROOT/scripts/orvyn_telegram.py"
