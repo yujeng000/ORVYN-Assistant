@@ -7,7 +7,10 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
-env/
+env/*
+!env/providers/
+env/providers/*
+!env/providers/*.env.example
 
 # Test / coverage
 .pytest_cache/

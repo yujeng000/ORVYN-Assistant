@@ -30,3 +30,13 @@ tmp
 .idea
 
 *.log
+# Local provider secrets
+.env
+.env.*
+!.env.example
+env/providers/*.env
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
