@@ -1,7 +1,10 @@
-# ORVYN-Assistant
+# ALCYONE
 
-ORVYN-Assistant adalah proyek jangka panjang untuk membangun foundation modular,
+ALCYONE adalah nama produk resmi yang sebelumnya bernama ORVYN-Assistant.
+ALCYONE adalah proyek jangka panjang untuk membangun foundation modular,
 terisolasi, dapat diaudit, dapat diuji, dan security-first untuk sistem multi-AI.
+
+Identifier teknis lama dipertahankan selama masa transisi identitas.
 
 ## Current Status
 
@@ -41,7 +44,7 @@ OS control, atau privileged host access.
 
 ## Security Boundary
 
-ORVYN must not:
+ALCYONE must not:
 
 - run privileged containers
 - mount the host root filesystem

@@ -1,4 +1,4 @@
-"""Run ORVYN through the authorized Telegram channel."""
+"""Run ALCYONE through the authorized Telegram channel."""
 
 import time
 from datetime import UTC, datetime
@@ -47,7 +47,7 @@ def main() -> int:
     # Consume queued messages from before this runtime started.
     runtime.poller.poll()
 
-    print("ORVYN TELEGRAM: READY")
+    print("ALCYONE TELEGRAM: READY")
     print("Provider       : Groq / openai/gpt-oss-120b")
     print("Security       : Phase 14 ChannelGateway")
     print("Telegram access: OWNER ONLY")
@@ -90,7 +90,7 @@ def main() -> int:
 
                 outbound = result.text or (
                     "Permintaan tidak dapat diproses "
-                    "oleh ORVYN."
+                    "oleh ALCYONE."
                 )
 
                 try:
@@ -112,7 +112,7 @@ def main() -> int:
                 )
 
     except KeyboardInterrupt:
-        print("\nORVYN TELEGRAM: STOPPED")
+        print("\nALCYONE TELEGRAM: STOPPED")
         return 0
 
 

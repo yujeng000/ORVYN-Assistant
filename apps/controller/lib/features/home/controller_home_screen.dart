@@ -18,7 +18,7 @@ class ControllerHomeScreen extends StatelessWidget {
     final approvalsAvailable = approvalController != null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('ORVYN Controller')),
+      appBar: AppBar(title: const Text('ALCYONE Controller')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -27,7 +27,7 @@ class ControllerHomeScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
-          const Text('Remote control interface for the ORVYN Home Server.'),
+          const Text('Remote control interface for the ALCYONE Home Server.'),
           const SizedBox(height: 24),
           const _StatusCard(
             title: 'Home Server',
@@ -36,7 +36,7 @@ class ControllerHomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           const _StatusCard(
-            title: 'ORVYN',
+            title: 'ALCYONE',
             status: 'Unknown',
             description:
                 'Runtime status is unavailable until an authenticated '
@@ -82,7 +82,7 @@ class ControllerHomeScreen extends StatelessWidget {
           const SizedBox(height: 24),
           const Text(
             'The controller does not grant privileges. '
-            'Authorization remains enforced by the ORVYN Home Server.',
+            'Authorization remains enforced by the ALCYONE Home Server.',
           ),
         ],
       ),

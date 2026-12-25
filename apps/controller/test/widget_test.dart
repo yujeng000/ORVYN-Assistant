@@ -11,7 +11,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.text('ORVYN Controller'), findsOneWidget);
+    expect(find.text('ALCYONE Controller'), findsOneWidget);
 
     expect(find.text('Secure Controller'), findsOneWidget);
 

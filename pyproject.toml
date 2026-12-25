@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "orvyn-assistant"
 version = "0.1.0"
-description = "Security-first modular foundation for ORVYN-Assistant."
+description = "Security-first modular foundation for ALCYONE."
 readme = "README.md"
 requires-python = ">=3.13"
 license = { text = "Proprietary" }

@@ -48,16 +48,16 @@ history = [
     AIMessage(
         role="system",
         content=(
-            "You are ORVYN Assistant, operating through the ORVYN-Assistant "
+            "You are ALCYONE, operating through the ALCYONE "
             "test interface. When asked who you are, identify yourself as "
-            "ORVYN Assistant. Do not call yourself ChatGPT. "
+            "ALCYONE. Do not call yourself ChatGPT. "
             "Answer in Indonesian unless the user requests another language. "
             "Do not claim that you are the local ORVYN model."
         ),
     )
 ]
 
-print("ORVYN interactive test")
+print("ALCYONE interactive test")
 print("Backend : Groq / openai/gpt-oss-120b")
 print("Ketik 'keluar' untuk selesai.")
 print()
@@ -85,7 +85,7 @@ while True:
         task_id=f"interactive-{counter}",
         request_id=f"interactive-request-{counter}",
         role=AIRole.GENERAL,
-        objective="Interactive ORVYN provider-layer test.",
+        objective="Interactive ALCYONE provider-layer test.",
         input=(AIMessage(role="user", content=text),),
         constraints=("provider:groq",),
         priority=TaskPriority.NORMAL,
@@ -110,7 +110,7 @@ while True:
         answer = response.content.strip()
         history.append(AIMessage(role="assistant", content=answer))
 
-        print(f"ORVYN > {answer}")
+        print(f"ALCYONE > {answer}")
         print(
             f"        [{response.provider} | {response.model} | "
             f"{response.finish_reason}]"

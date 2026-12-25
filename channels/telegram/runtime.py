@@ -1,4 +1,4 @@
-"""Secure Telegram runtime composition for ORVYN-Assistant."""
+"""Secure Telegram runtime composition for ALCYONE."""
 
 import os
 import stat
@@ -188,8 +188,8 @@ class TelegramChatPlanner:
         request: MasterAIRequest,
     ) -> TaskPlan:
         objective = (
-            "You are ORVYN Assistant. "
-            "Identify yourself as ORVYN Assistant. "
+            "You are ALCYONE. "
+            "Identify yourself as ALCYONE. "
             "Answer in Indonesian unless the user requests "
             "another language. "
             "Do not claim to be the local ORVYN model. "
